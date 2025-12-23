@@ -1,0 +1,185 @@
+body {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  flex: 1;
+}
+
+.navbar {
+  background-color: white;
+  height: 4.5rem;
+}
+
+.navbar-brand {
+  color: #fe424d !important;
+  font-size: 2rem;
+}
+
+.nav-link {
+  color: #222222 !important;
+}
+
+.f-info {
+  text-align: center;
+  height: 6rem;
+  background-color: #ebebeb;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: space-evenly;
+}
+
+.f-info-socials,
+.f-info-brand,
+.f-info-links {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.f-info-socials i {
+  font-size: 1.2rem;
+  margin-right: 0.75rem;
+}
+
+.f-info-links a {
+  text-decoration: none;
+  color: #222222;
+  margin-right: 2rem;
+}
+
+.f-info-links a:hover {
+  text-decoration: underline;
+}
+
+.listing-card {
+  border: none !important;
+  margin-bottom: 2rem;
+}
+
+.card-img-top {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 1rem !important;
+  height: 18rem !important;
+}
+
+.card-body {
+  padding: 0rem !important;
+  text-decoration: none;
+}
+
+.listing-link {
+  text-decoration: none;
+}
+
+.card-img-overlay {
+  opacity: 0;
+}
+
+.card-img-overlay:hover {
+  opacity: 0.2;
+  background-color: white;
+}
+
+.add-btn {
+  background-color: #fe424d !important;
+  border: none !important;
+  color: white !important;
+}
+
+.edit-btn {
+  background-color: #fe424d !important;
+  border: none !important;
+  color: white !important;
+}
+
+.show-img {
+  height: 30vh;
+}
+
+.btns {
+  display: flex;
+}
+
+.alert {
+  font-size: 20px;
+}
+
+/* Map */
+#map {
+  height: 400px;
+  width: 100vh;
+}
+
+#filters {
+  display: flex;
+  flex: wrap;
+  align-items: center;
+}
+
+.filter-box {
+  display: flex;
+  flex: wrap;
+  align-items: center;
+  width: 75%; /* Set the desired width */
+  overflow-x: auto; /* Enable horizontal scrolling */
+  white-space: nowrap; /* Prevent text from wrapping to multiple lines */
+}
+
+.filter {
+  text-align: center;
+  margin-right: 1.5rem;
+  margin-top: 1.5rem;
+  opacity: 0.75;
+  cursor: pointer;
+}
+
+.filter p {
+  font-size: 0.8rem;
+}
+
+.filter:hover {
+  opacity: 1;
+}
+
+.tax-switch {
+  border: 1px solid black;
+  border-radius: 1rem;
+  height: 3rem;
+  padding: 0.8rem 1rem 1rem 1rem;
+  display: flex;
+  text-align: center;
+  margin-left: 3rem;
+}
+
+.tax-info {
+  display: none;
+}
+
+.search-btn {
+  color: white;
+  background-color: #fe424d;
+  border-radius: 25px;
+  padding: 0 1.2rem 0 1.2rem;
+}
+
+.search-btn:hover {
+  color: white;
+  background-color: #fe424d;
+}
+
+.search-btn i {
+  display: inline;
+  margin-right: 0.5rem;
+}
+
+.search-inp {
+  border-radius: 25px;
+  padding: 0.5rem 2rem 0.5rem 2rem;
+}

@@ -1,0 +1,148 @@
+<% layout("/layouts/boilerplate") -%>
+
+<div id="filters">
+  <div class="filter-box">
+    <div class="filter">
+      <div><i class="fa-solid fa-fire"></i></div>
+      <p>Trending</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-cow"></i></div>
+      <p>Farms</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-tree"></i></div>
+      <p>Forests</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-umbrella-beach"></i></div>
+      <p>Beachfront</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-brands fa-fort-awesome"></i></div>
+      <p>Castles</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-bed"></i></i></div>
+      <p>Rooms</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-hippo"></i></div>
+      <p>Wildlife</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-water"></i></div>
+      <p>Lakes</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-mountain"></i></div>
+      <p>Mountains</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-snowflake"></i></div>
+      <p>Arctic</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-tower-observation"></i></div>
+      <p>Towers</p>
+    </div>
+    
+    <div class="filter">
+      <div><i class="fa-solid fa-ship"></i></div>
+      <p>Boats</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-igloo"></i></i></div>
+      <p>Domes</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-city"></i></i></div>
+      <p>Cities</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-star"></i></i></div>
+      <p>Star-gazing</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-kiwi-bird"></i></i></div>
+      <p>Birds</p>
+    </div>
+  </div>
+  
+  <div class="switch">
+    <div class="tax-switch">
+      <div class="form-check form-switch form-check-reverse">
+        <input class="form-check-input fs-6" 
+        type="checkbox" role="switch"
+         id="taxSwitch" onclick="toggleSwitch()">
+        <label class="form-check-label tax_switch_label"
+         for="taxSwitch">Display total after taxes</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+  <% for(let listing of listings){ %>
+  <a href="/listings/<%=listing._id%>" class="listing-link">
+    <div class="card col listing-card">
+      <img
+        src="<%=listing.image.url%>"
+        class="card-img-top"
+        alt="/listing_img"
+      />
+      <div class="card-img-overlay"></div>
+      <div class="card-body">
+        <p class="card-text card-text-links">
+          <b><%=listing.title%></b></br>
+          <i class="price">&#8377;<%=listing.price.toLocaleString("en-IN")%>/night</i>
+          <i class="priceAfterTax">&#8377;<%=(listing.price+0.18*(listing.price)).toLocaleString("en-IN")%>/night
+            <i class="tax-info">&nbsp;(18%GST)</i></i>
+        </p>
+      </div>
+    </div>
+  </a>
+  <% } %>
+</div>
+
+<script>
+  let taxSwitch = document.getElementById("taxSwitch");
+  taxSwitch.addEventListener("click",()=>{
+  let taxInfo = document.getElementsByClassName("tax-info");
+  for(info of taxInfo){
+    if(info.style.display != "inline"){
+  info.style.display = "inline";
+  }
+  else{
+  info.style.display = "none";
+  }
+}
+})
+
+function toggleSwitch(){
+let taxSwitch = document.getElementById("taxSwitch");
+let price = document.querySelectorAll(".price");
+let priceAfterTax = document.querySelectorAll(".priceAfterTax");
+if(taxSwitch.checked == true){
+  priceAfterTax.forEach((el)=>{
+    el.style.display = "block";
+    taxSwitch.style.backgroundColor = "blue";
+    taxSwitch.style.border = "none";
+  })
+  
+  price.forEach((el)=>{
+    el.style.display = "none";
+  })
+}
+else{
+  price.forEach((el)=>{
+    el.style.display = "block";
+    taxSwitch.style.backgroundColor = "transparent";//Transparent will give it the color of the background.
+    taxSwitch.style.border = "1px solid gray";
+  })
+  priceAfterTax.forEach((el)=>{
+    el.style.display = "none";
+  })
+}
+};
+</script>
